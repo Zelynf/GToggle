@@ -30,7 +30,7 @@ set_profile() {
   printf '%s' "$1" > "$PPROFILE"/profile
 }
 
-toggle_gmode() {
+toggle_performance() {
   current_profile="$(get_profile)"
 
   case "$current_profile" in
@@ -52,7 +52,8 @@ evtest "$DEVICE" |
 while IFS= read -r line; do
   case "$line" in
     *"KEY_F17"*"value 1"*)
-      toggle_gmode
+      printf 'G-key detected, toggling performance profile\n'
+      toggle_performance || printf 'failed to toggle performance\n' >&2
       ;;
   esac
 done
